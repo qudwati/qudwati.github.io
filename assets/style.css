@@ -1,0 +1,114 @@
+/* قدوتي - shared styles (mobile first, RTL) */
+@font-face { font-family: "Lalezar"; src: url("fonts/lalezar-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; font-display: swap; }
+@font-face { font-family: "Lalezar"; src: url("fonts/lalezar-latin.woff2") format("woff2"); unicode-range: U+0000-00FF; font-display: swap; }
+@font-face { font-family: "Amiri"; font-weight: 700; src: url("fonts/amiri-bold-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; font-display: swap; }
+@font-face { font-family: "Amiri"; font-weight: 700; src: url("fonts/amiri-bold-latin.woff2") format("woff2"); unicode-range: U+0000-00FF; font-display: swap; }
+
+:root {
+  --night: #1B1440;
+  --night2: #2B1F5E;
+  --dusk: #6B3F7A;
+  --gold: #FFD36E;
+  --gold-deep: #E8A93B;
+  --cream: #FFF6E0;
+  --green: #2E8B6E;
+  --red: #E0453A;
+  --card: rgba(22, 16, 52, 0.72);
+  --line: rgba(255, 211, 110, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+  color: var(--cream);
+  background: linear-gradient(180deg, var(--night) 0%, var(--night2) 45%, var(--dusk) 80%, #C9706A 100%) fixed;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* starfield */
+.sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.sky i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: tw 3s ease-in-out infinite; }
+.sky i.g { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+@keyframes tw { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
+.moon { position: fixed; top: 28px; left: 24px; width: 70px; height: 70px; border-radius: 50%; box-shadow: -14px 10px 0 0 #FFE7A3; transform: rotate(-20deg); filter: drop-shadow(0 0 18px rgba(255, 231, 163, .55)); z-index: 0; opacity: .9; }
+.dunes { position: fixed; bottom: 0; left: 0; right: 0; height: 90px; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 90px at 25% 100%, #E08A5A 60%, transparent 61%),
+    radial-gradient(120% 70px at 80% 100%, #D9774F 60%, transparent 61%); opacity: .55; }
+
+.wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 22px 18px 120px; }
+
+/* header */
+.brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 18px; text-decoration: none; }
+.brand .logo { font-family: "Lalezar", sans-serif; font-size: 40px; line-height: 1; color: var(--gold);
+  text-shadow: 0 3px 0 var(--gold-deep), 0 0 22px rgba(255, 211, 110, .55); }
+.brand svg { width: 30px; height: 30px; filter: drop-shadow(0 0 6px var(--gold)); }
+
+/* cards */
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 26px; padding: 22px 20px; margin: 18px 0;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.card h2 { font-family: "Lalezar", sans-serif; font-weight: 400; font-size: 26px; color: var(--gold); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.card p { font-size: 17px; }
+.card h2 svg { flex: none; width: 24px; height: 24px; filter: drop-shadow(0 0 5px var(--gold)); }
+
+/* hero (character) */
+.badge { display: inline-block; font-family: "Lalezar", sans-serif; font-size: 18px; background: var(--red); color: #fff;
+  border: 3px solid var(--gold); border-radius: 30px; padding: 0 16px; }
+.hero { text-align: center; }
+.hero h1 { font-family: "Amiri", serif; font-weight: 700; font-size: clamp(38px, 11vw, 56px); line-height: 1.35; margin-top: 10px;
+  background: linear-gradient(100deg, var(--gold-deep) 20%, #FFFBEA 45%, var(--gold) 55%, var(--gold-deep) 80%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 5s linear infinite; filter: drop-shadow(0 0 14px rgba(255, 211, 110, .35)); }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.hero .honor { font-family: "Amiri", serif; font-weight: 700; font-size: 22px; color: var(--cream); opacity: .9; }
+
+/* video */
+.player { position: relative; margin: 18px auto 6px; width: min(100%, 380px); aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden;
+  border: 4px solid var(--gold); box-shadow: 0 0 0 6px rgba(255, 211, 110, .18), 0 18px 40px rgba(0, 0, 0, .45); background: #000; }
+.player.square { aspect-ratio: 1 / 1; width: 100%; }
+.player video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10, 6, 30, .25); border: 0; cursor: pointer; transition: opacity .3s; }
+.play span { width: 96px; height: 96px; border-radius: 50%; background: var(--gold); display: grid; place-items: center;
+  box-shadow: 0 0 0 10px rgba(255, 211, 110, .3), 0 0 40px rgba(255, 211, 110, .8); animation: pulse 1.8s ease-in-out infinite; }
+.play span::before { content: ""; margin-left: 10px; border-style: solid; border-width: 22px 0 22px 34px; border-color: transparent transparent transparent var(--night); }
+.player.playing .play { opacity: 0; pointer-events: none; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+.sound { position: absolute; bottom: 14px; right: 14px; z-index: 2; font-family: "Lalezar", sans-serif; font-size: 17px; color: var(--night);
+  background: var(--gold); border: 0; border-radius: 30px; padding: 6px 16px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+.sound.off { display: none; }
+
+/* values chips */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+.chip { font-family: "Lalezar", sans-serif; font-size: 20px; padding: 4px 18px; border-radius: 30px; color: #fff; border: 3px solid rgba(255, 255, 255, .85); }
+.chip:nth-child(4n+1) { background: #E0453A; } .chip:nth-child(4n+2) { background: #2E8B6E; }
+.chip:nth-child(4n+3) { background: #3D7BD9; } .chip:nth-child(4n+4) { background: #E8A93B; }
+
+/* question */
+.ask { border-color: var(--gold); background: linear-gradient(160deg, rgba(255, 211, 110, .18), rgba(22, 16, 52, .8)); }
+.ask p { font-family: "Amiri", serif; font-weight: 700; font-size: 22px; line-height: 1.7; }
+.ask small { display: block; margin-top: 8px; opacity: .8; font-size: 15px; }
+
+/* home */
+.steps { display: grid; gap: 12px; margin-top: 8px; }
+.step { display: flex; align-items: center; gap: 14px; background: rgba(255, 255, 255, .06); border-radius: 18px; padding: 10px 14px; }
+.step b { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: "Lalezar", sans-serif;
+  font-size: 24px; font-weight: 400; color: var(--night); background: var(--gold); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.stats div { background: rgba(255, 255, 255, .06); border-radius: 18px; padding: 12px 4px; }
+.stats strong { display: block; font-family: "Lalezar", sans-serif; font-weight: 400; font-size: 38px; color: var(--gold); line-height: 1.2; }
+.stars15 { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 4px; }
+.stars15 svg { width: 26px; height: 26px; animation: tw 2.6s ease-in-out infinite; filter: drop-shadow(0 0 5px var(--gold)); }
+
+/* soon */
+.soon { text-align: center; }
+.soon img { width: 150px; margin: 6px auto 0; display: block; animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(-2deg); } }
+.soon h1 { font-family: "Lalezar", sans-serif; font-weight: 400; font-size: 44px; color: var(--gold); margin-top: 6px; }
+
+footer { position: relative; z-index: 1; text-align: center; font-size: 14px; opacity: .85; padding: 10px 18px 40px; }
+footer .logo { font-family: "Lalezar", sans-serif; color: var(--gold); font-size: 22px; }
+
+@media (min-width: 700px) { .wrap { padding-top: 40px; } .moon { width: 90px; height: 90px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
